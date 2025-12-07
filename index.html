@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reveal: Why They Look Alike</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff9fb;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c779d0 50%, #4bc0c8 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 30px;
+            animation: float 8s infinite linear;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: #ff6b9d;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Photo Reveal Section */
+        .photo-reveal {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ff6b9d;
+        }
+        
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+        }
+        
+        .photo-frame {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            height: 450px;
+        }
+        
+        .photo-frame::before {
+            content: "?";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #ff6b9d, #c779d0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: white;
+            font-weight: bold;
+            z-index: 3;
+            transition: all 0.5s ease;
+        }
+        
+        .photo-frame.revealed::before {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .photo-img.visible {
+            display: block;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 1.1rem;
+        }
+        
+        .photo-icon {
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+        
+        .photo-label {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-weight: 600;
+            color: #555;
+            z-index: 2;
+        }
+        
+        .reveal-button {
+            background: linear-gradient(45deg, #ff6b9d, #c779d0);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            margin-top: 30px;
+        }
+        
+        .reveal-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 157, 0.4);
+        }
+        
+        /* Upload Instructions */
+        .upload-instructions {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            text-align: left;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            border-left: 4px solid #ff6b9d;
+        }
+        
+        .upload-instructions h3 {
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .upload-instructions ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .upload-instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        /* Explanation Section */
+        .explanation {
+            background: linear-gradient(135deg, #fdfcfb 0%, #f5f0ff 100%);
+            padding: 100px 0;
+        }
+        
+        .explanation-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .explanation-box {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .explanation-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff6b9d, #4bc0c8);
+        }
+        
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ff6b9d22 0%, #4bc0c822 100%);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        
+        /* Connection Visualization */
+        .connection {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .connection-visual {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            height: 300px;
+        }
+        
+        .connection-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 5px;
+            background: linear-gradient(to right, #ff6b9d, #c779d0, #4bc0c8);
+            z-index: 1;
+        }
+        
+        .connection-point {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .point-left {
+            left: 5%;
+            background: linear-gradient(135deg, #ff6b9d, #ff8ab0);
+        }
+        
+        .point-right {
+            right: 5%;
+            background: linear-gradient(135-gradient, #4bc0c8, #6bd5db);
+        }
+        
+        .point-center {
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #c779d0, #d895e6);
+            width: 120px;
+            height: 120px;
+        }
+        
+        .connection-text {
+            position: absolute;
+            top: calc(50% + 70px);
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .text-left {
+            left: 5%;
+            transform: translateX(-50%);
+        }
+        
+        .text-right {
+            right: 5%;
+            transform: translateX(50%);
+        }
+        
+        .text-center {
+            left: 50%;
+            transform: translateX(-50%);
+            top: calc(50% + 90px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            font-weight: 300;
+        }
+        
+        .final-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ff6b9d;
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            color: #ff6b9d;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .photo-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .photo-frame {
+                width: 100%;
+                height: 350px;
+            }
+            
+            .connection-visual {
+                height: 400px;
+            }
+            
+            .connection-point {
+                width: 80px;
+                height: 80px;
+                font-size: 0.9rem;
+            }
+            
+            .point-center {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .connection-line {
+                width: 5px;
+                height: 80%;
+                left: 50%;
+                top: 10%;
+            }
+            
+            .point-left, .point-right {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .point-left {
+                top: 10%;
+            }
+            
+            .point-right {
+                top: 90%;
+            }
+            
+            .connection-text {
+                top: auto;
+            }
+            
+            .text-left {
+                left: 50%;
+                transform: translateX(-50%);
+                top: 25%;
+            }
+            
+            .text-right {
+                left: 50%;
+                transform: translateX(-50%);
+                top: 75%;
+            }
+            
+            .text-center {
+                top: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- Floating hearts -->
+        <div id="floating-hearts-container"></div>
+        
+        <div class="container">
+            <h1>The Picture That Started It All</h1>
+            <p class="subtitle">When you asked if I liked someone, I showed you a picture. Your reaction – "Why do they look like me?" – deserves a proper answer.</p>
+            <a href="#photo-reveal" class="cta-button">Discover the Truth <i class="fas fa-arrow-down"></i></a>
+        </div>
+    </header>
+
+    <!-- Photo Reveal Section -->
+    <section id="photo-reveal" class="photo-reveal">
+        <div class="container">
+            <h2>The Mystery Photo</h2>
+            <p style="max-width: 800px; margin: 0 auto 50px; font-size: 1.2rem; color: #666;">You recognized something familiar in the picture I showed you. Let's take a closer look...</p>
+            
+            <div class="photo-container">
+                <div class="photo-frame" id="mystery-photo">
+                    <!-- MYSTERY PICTURE (JPG) -->
+                    <!-- REPLACE THE SRC BELOW WITH YOUR JPG PICTURE -->
+                    <img src="IMG_0400.jpg" alt="The mystery picture" class="photo-img" id="mystery-img">
+                    <div class="photo-placeholder" id="mystery-placeholder">
+                        <div class="photo-icon">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <p>The picture I showed you</p>
+                    </div>
+                    <div class="photo-label">"The person I like"</div>
+                </div>
+                
+                <div class="photo-frame" id="your-photo">
+                    <!-- YOUR PICTURE (PNG) -->
+                    <!-- REPLACE THE SRC BELOW WITH YOUR PNG PICTURE -->
+                    <img src="IMG_0361.PNG" alt="A picture of you" class="photo-img" id="your-img">
+                    <div class="photo-placeholder" id="your-placeholder">
+                        <div class="photo-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <p>You</p>
+                    </div>
+                    <div class="photo-label">My amazing friend of 3 years</div>
+                </div>
+            </div>
+            
+            <button class="reveal-button" id="reveal-btn">
+                <i class="fas fa-eye"></i> Reveal the Connection
+            </button>
+            
+            <p id="reveal-text" style="margin-top: 30px; font-size: 1.3rem; opacity: 0; transition: opacity 0.5s ease;">
+                <!-- Text will appear here after reveal -->
+            </p>
+            
+            <!-- Upload Instructions (Remove this section after adding your pictures) -->
+            <div class="upload-instructions">
+                <h3><i class="fas fa-info-circle"></i> How to Add Your Pictures:</h3>
+                <ol>
+                    <li>Save your JPG picture as <span class="code">mystery-picture.jpg</span> (the picture you showed her)</li>
+                    <li>Save your PNG picture as <span class="code">her-picture.png</span> (a picture of her)</li>
+                    <li>Place both pictures in the SAME FOLDER as this HTML file</li>
+                    <li>Refresh this page to see your pictures</li>
+                    <li>Once pictures are working, you can delete this instruction box by removing the &lt;div class="upload-instructions"&gt; code</li>
+                </ol>
+                <p><strong>Note:</strong> If your pictures have different names, update the <span class="code">src</span> attribute in the img tags above.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explanation Section -->
+    <section class="explanation">
+        <div class="container">
+            <h2>Why They Look Alike</h2>
+            
+            <div class="explanation-content">
+                <div class="explanation-box fade-in" style="animation-delay: 0.2s;">
+                    <p>When you asked me if I liked someone, my heart started racing. How could I tell you that the person who's been occupying my thoughts, making me smile at random moments, and feeling like home...</p>
+                    
+                    <p style="margin: 25px 0; text-align: center; font-size: 1.5rem;">
+                        <span class="highlight">...was you all along?</span>
+                    </p>
+                    
+                    <p>I showed you a picture of yourself because I was nervous to say it out loud. I wanted to see your reaction, to gauge if you might feel the same way. When you asked <em>"Why do they look like me?"</em> it was both the most terrifying and hopeful moment.</p>
+                </div>
+                
+                <div class="explanation-box fade-in" style="animation-delay: 0.4s;">
+                    <p>The truth is, there's no "they." There's only you.</p>
+                    
+                    <p style="margin: 25px 0; padding: 20px; background: linear-gradient(135deg, #ff6b9d11, #c779d011); border-radius: 10px; border-left: 4px solid #ff6b9d;">
+                        <i class="fas fa-quote-left heart"></i> 
+                        The person I like has your smile, your eyes, your laugh. They have your strength, your compassion, your way of making everything better. They look like you because... they <strong>are</strong> you.
+                        <i class="fas fa-quote-right heart"></i>
+                    </p>
+                    
+                    <p>For three months, I've been falling for my friend. Watching our friendship blossom into something more in my heart. Noticing all the little things about you that I've always admired, but now see in a different light.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connection Visualization -->
+    <section class="connection">
+        <div class="container">
+            <h2>The Connection</h2>
+            <p style="max-width: 800px; margin: 0 auto 50px; font-size: 1.2rem; color: #666;">It wasn't a coincidence or a trick. It was me finding the courage to show you how I feel.</p>
+            
+            <div class="connection-visual">
+                <div class="connection-line"></div>
+                
+                <div class="connection-point point-left">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="connection-text text-left">The Person<br>I Like</div>
+                
+                <div class="connection-point point-center">
+                    <i class="fas fa-equals"></i>
+                </div>
+                <div class="connection-text text-center">Is</div>
+                
+                <div class="connection-point point-right">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="connection-text text-right">You</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="final-message">So now you know why they look alike</p>
+            <p style="font-size: 1.3rem; margin-bottom: 20px;">Because the person I've been falling for is the same person who's been my best friend for 3 years.</p>
+            <p style="font-size: 1.1rem; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">I understand if this changes things between us. But I needed to be honest with you, just like you've always been honest with me.</p>
+            <p style="font-size: 1.2rem;">
+                With all my heart, <span class="heartbeat"><i class="fas fa-heart"></i></span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create floating hearts in header
+            const heartsContainer = document.getElementById('floating-hearts-container');
+            for(let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Check if images are loaded
+            const mysteryImg = document.getElementById('mystery-img');
+            const yourImg = document.getElementById('your-img');
+            
+            // Function to check if image loads successfully
+            function checkImageLoad(imgElement, placeholderId) {
+                imgElement.onload = function() {
+                    console.log(`Image loaded: ${imgElement.src}`);
+                };
+                
+                imgElement.onerror = function() {
+                    console.log(`Failed to load image: ${imgElement.src}`);
+                    document.getElementById(placeholderId).style.display = 'flex';
+                };
+            }
+            
+            // Check both images
+            checkImageLoad(mysteryImg, 'mystery-placeholder');
+            checkImageLoad(yourImg, 'your-placeholder');
+            
+            // Reveal button functionality
+            const revealBtn = document.getElementById('reveal-btn');
+            const mysteryPhoto = document.getElementById('mystery-photo');
+            const yourPhoto = document.getElementById('your-photo');
+            const revealText = document.getElementById('reveal-text');
+            
+            revealBtn.addEventListener('click', function() {
+                // Show the images
+                mysteryImg.classList.add('visible');
+                yourImg.classList.add('visible');
+                
+                // Hide the placeholders
+                document.getElementById('mystery-placeholder').style.display = 'none';
+                document.getElementById('your-placeholder').style.display = 'none';
+                
+                // Add revealed class to photo frames
+                mysteryPhoto.classList.add('revealed');
+                yourPhoto.classList.add('revealed');
+                
+                // Change button text
+                revealBtn.innerHTML = '<i class="fas fa-check"></i> Revealed!';
+                revealBtn.style.background = 'linear-gradient(45deg, #4bc0c8, #6bd5db)';
+                revealBtn.disabled = true;
+                
+                // Show the reveal text
+                revealText.innerHTML = 'They look alike because <strong>they are the same person</strong>. The picture I showed you was a picture of <strong>you</strong>.';
+                revealText.style.opacity = '1';
+                
+                // Add animation to explanation boxes
+                const explanationBoxes = document.querySelectorAll('.explanation-box');
+                explanationBoxes.forEach((box, index) => {
+                    box.style.animationDelay = (index * 0.2) + 's';
+                    box.classList.add('fade-in');
+                });
+                
+                // Animate connection visualization
+                setTimeout(() => {
+                    const connectionPoints = document.querySelectorAll('.connection-point');
+                    connectionPoints.forEach((point, index) => {
+                        setTimeout(() => {
+                            point.style.transform = point.classList.contains('point-center') 
+                                ? 'translate(-50%, -50%) scale(1.2)' 
+                                : 'translateY(-50%) scale(1.2)';
+                            
+                            setTimeout(() => {
+                                point.style.transform = point.classList.contains('point-center') 
+                                    ? 'translate(-50%, -50%) scale(1)' 
+                                    : 'translateY(-50%) scale(1)';
+                            }, 300);
+                        }, index * 500);
+                    });
+                }, 500);
+                
+                // Remove instruction box if it exists
+                const instructionBox = document.querySelector('.upload-instructions');
+                if (instructionBox) {
+                    instructionBox.style.opacity = '0';
+                    instructionBox.style.height = '0';
+                    instructionBox.style.padding = '0';
+                    instructionBox.style.margin = '0';
+                    instructionBox.style.overflow = 'hidden';
+                    instructionBox.style.transition = 'all 0.5s ease';
+                    setTimeout(() => {
+                        if (instructionBox.parentNode) {
+                            instructionBox.parentNode.removeChild(instructionBox);
+                        }
+                    }, 500);
+                }
+            });
+            
+            // Auto-reveal if both images are already loaded and visible
+            setTimeout(() => {
+                if (mysteryImg.complete && yourImg.complete && 
+                    mysteryImg.naturalWidth > 0 && yourImg.naturalWidth > 0) {
+                    console.log('Both images are loaded and ready');
+                }
+            }, 1000);
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements to animate
+            const elementsToAnimate = document.querySelectorAll('.explanation-box, .connection-visual');
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+            
+            // Smooth scrolling for anchor link
+            document.querySelector('a[href^="#"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
